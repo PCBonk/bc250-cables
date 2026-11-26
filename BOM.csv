@@ -1,8 +1,13 @@
-Item,Description,Part number / spec,Qty per cable A,Qty per cable B
-1,"Board-side housing, Micro-Fit BMI receptacle 8 ckt",Molex 44133-0800,1,1
-2,Board-side female crimp terminal 18 AWG,Molex 43030-0038,6,6
-3,"PSU-side 8-pin EPS12V male plug housing, EPS keyed",Mini-Fit Jr 4.2 mm compatible (extension type),1,0
-4,"PSU-side 8-pin PCIe male plug housing, PCIe keyed",Mini-Fit Jr 4.2 mm compatible (extension type),0,1
-5,PSU-side male crimp terminal 18 AWG,Molex Mini-Fit Jr 5558 series or equivalent,6,6
-6,Wire 18 AWG yellow (+12V),"UL1061, OD <= 1.85 mm, 150 mm",3,3
-7,Wire 18 AWG black (GND),"UL1061, OD <= 1.85 mm, 150 mm",3,3
+Item,Description,Part number / spec,Qty per cable
+1,"Board-side housing, Micro-Fit BMI receptacle 8 ckt (END 2 + END 3)",Molex 44133-0800,2
+2,Board-side female crimp terminal 18 AWG,Molex 43030-0038,12
+3,"PSU-side 8-pin EPS12V male plug housing, EPS keyed (END 1)",Mini-Fit Jr 4.2 mm compatible (extension type),1
+4,"PSU-side male crimp terminal 18 AWG, HCS preferred",Molex Mini-Fit Jr 5558 series / HCS or equivalent,8
+5,"Wire 18 AWG yellow (+12V), trunk","UL1061, OD <= 1.85 mm, 50 mm",4
+6,"Wire 18 AWG black (GND), trunk","UL1061, OD <= 1.85 mm, 50 mm",4
+7,"Wire 18 AWG yellow (+12V), branches","UL1061, OD <= 1.85 mm, 100 mm",6
+8,"Wire 18 AWG black (GND), branches","UL1061, OD <= 1.85 mm, 100 mm",6
+9,"Splice, 10 x 18 AWG (S1 +12V, S2 GND)",Ultrasonic weld or crimp splice,2
+10,Adhesive-lined heat-shrink for splices + outer sleeve,3:1 adhesive lined,3
+11,"Branch ID heat-shrink sleeve, RED (J2000) and BLUE (J2001), ~25 mm","2:1 polyolefin, 1 red + 1 blue",2
+12,Printed wire label 'J2000' / 'J2001',Heat-shrink or wrap-around printed marker,2

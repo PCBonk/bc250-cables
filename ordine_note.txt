@@ -1,0 +1,12 @@
+Y-splitter cable BC250-PWR-Y rev 4, see drawing sheets 1 and 2 and BOM.
+
+- END 1: 8-pin EPS12V MALE plug (Mini-Fit Jr compatible, extension type), all 8 cavities populated.
+- END 2 and END 3: Micro-Fit 3.0 BMI receptacle housing Molex 44133-0800 (NOT standard 43025), terminals 43030-0038.
+- Splices S1 (+12V) and S2 (GND): 4 wires in, 6 wires out each, adhesive-lined heat-shrink.
+- END 2 and END 3 use the same housing but have DIFFERENT cavity maps and must not be swapped:
+  J2000 branch = RED heat-shrink sleeve + printed label "J2000",
+  J2001 branch = BLUE heat-shrink sleeve + printed label "J2001".
+- J2001 cavity T4 (PGD) MUST stay empty.
+- 100% continuity and 12V-to-GND short test on every cable.
+
+Before shipping, please send photos of END 2 and END 3 (mating face, wire colours, sleeve and label visible).
