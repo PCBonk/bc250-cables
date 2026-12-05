@@ -1,0 +1,10 @@
+Custom 5V/6A power cable for Orange Pi 5 Plus, see drawing schema-cablaggio.svg and BOM.csv.
+
+- END 1: 15-pin SATA power MALE plug. Populate ONLY 5V pins 7, 8, 9 and GND pins 4, 5, 6, 10, 12. Pins 13/14/15 (12V) and 1/2/3 (3.3V) MUST be left EMPTY.
+- END 2: USB-C MALE plug. VBUS on A4/A9/B4/B9, GND on A1/A12/B1/B12, CC1 (A5) and CC2 (B5) each with 56 kohm 1% 0402 pull-up to VBUS. No PD circuitry. D+/D- and SBU: NC.
+- Inline resettable PTC fuse (polyfuse) in series on VBUS inside a mid-cable overmold: 2920 SMD package, Ihold 6.0 A, Itrip ~12 A, Vmax >= 16 V (e.g. Littelfuse 2920L600/16MR). Self-resetting, no replacement needed.
+- Cable: 40 cm +/- 2 cm, 2x 20 AWG VBUS + 2x 20 AWG GND + 1x 28 AWG CC, UL2464, OD <= 6 mm. Total voltage drop at 6 A must be <= 0.15 V (>= 4.85 V at USB-C end at 6 A).
+- Heat-shrink label: "5V 6A MAX - Orange Pi 5 Plus".
+- 100% test on every cable: continuity per drawing, NO continuity to 12V/3.3V pins, hipot 500 V DC 1 s, load test 5 V / 6 A for 10 min, PTC trip + auto-reset check on short circuit.
+
+Before shipping, please send photos of both ends (mating face and label visible).
