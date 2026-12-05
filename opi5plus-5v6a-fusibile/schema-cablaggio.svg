@@ -1,51 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="360" font-family="monospace">
-  <rect width="980" height="360" fill="#ffffff"/>
-  <text x="20" y="30" font-size="16" font-weight="bold">Cavo 5V/6A Orange Pi 5 Plus — schema cablaggio</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="370" font-family="monospace">
+  <rect width="1000" height="370" fill="#ffffff"/>
+  <text x="20" y="30" font-size="16" font-weight="bold">5V/6A cable for Orange Pi 5 Plus — wiring diagram</text>
 
   <!-- PSU side -->
-  <rect x="20" y="70" width="200" height="120" fill="#eef" stroke="#336" stroke-width="2"/>
-  <text x="30" y="92" font-size="13" font-weight="bold">PSU ATX</text>
-  <text x="30" y="112" font-size="12">SATA power MASCHIO</text>
-  <text x="30" y="132" font-size="11">5V: pin 7,8,9</text>
-  <text x="30" y="148" font-size="11">GND: pin 4,5,6,10,12</text>
-  <text x="30" y="164" font-size="11" fill="#c00">12V (13,14,15): NON COLLEGARE</text>
-  <text x="30" y="180" font-size="11" fill="#c00">3.3V (1,2,3): non peuplati</text>
+  <rect x="20" y="70" width="220" height="130" fill="#eef" stroke="#336" stroke-width="2"/>
+  <text x="30" y="92" font-size="13" font-weight="bold">ATX PSU</text>
+  <text x="30" y="112" font-size="12">SATA power MALE</text>
+  <text x="30" y="132" font-size="11">5V: pins 7,8,9</text>
+  <text x="30" y="148" font-size="11">GND: pins 4,5,6,10,12</text>
+  <text x="30" y="166" font-size="11" fill="#c00">12V (13,14,15): DO NOT CONNECT</text>
+  <text x="30" y="182" font-size="11" fill="#c00">3.3V (1,2,3): leave empty</text>
 
   <!-- cable -->
-  <line x1="220" y1="110" x2="420" y2="110" stroke="#c00" stroke-width="4"/>
-  <text x="250" y="100" font-size="11" fill="#c00">VBUS 2x20AWG</text>
-  <line x1="220" y1="150" x2="420" y2="150" stroke="#333" stroke-width="4"/>
-  <text x="250" y="170" font-size="11">GND 2x20AWG</text>
-  <line x1="220" y1="130" x2="420" y2="130" stroke="#08c" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="250" y="125" font-size="10" fill="#08c">CC 28AWG</text>
+  <line x1="240" y1="110" x2="440" y2="110" stroke="#c00" stroke-width="4"/>
+  <text x="260" y="100" font-size="11" fill="#c00">VBUS 2x20AWG</text>
+  <line x1="240" y1="150" x2="440" y2="150" stroke="#333" stroke-width="4"/>
+  <text x="260" y="170" font-size="11">GND 2x20AWG</text>
+  <line x1="240" y1="130" x2="440" y2="130" stroke="#08c" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="260" y="125" font-size="10" fill="#08c">CC 28AWG</text>
 
   <!-- PTC fuse -->
-  <rect x="420" y="90" width="120" height="80" fill="#fff3cd" stroke="#a80" stroke-width="2"/>
-  <text x="430" y="115" font-size="12" font-weight="bold">PTC 6A</text>
-  <text x="430" y="132" font-size="10">Ihold 6.0A</text>
-  <text x="430" y="146" font-size="10">Itrip ~12A, 16V</text>
-  <text x="430" y="160" font-size="10">2920 SMD, autoreset</text>
-  <text x="430" y="185" font-size="9" fill="#a80">in serie su VBUS</text>
+  <rect x="440" y="90" width="130" height="85" fill="#fff3cd" stroke="#a80" stroke-width="2"/>
+  <text x="450" y="112" font-size="12" font-weight="bold">PTC 6A</text>
+  <text x="450" y="128" font-size="10">Ihold 6.0A</text>
+  <text x="450" y="142" font-size="10">Itrip ~12A, 16V</text>
+  <text x="450" y="156" font-size="10">2920 SMD, auto-reset</text>
+  <text x="450" y="170" font-size="9" fill="#a80">inline on VBUS</text>
 
   <!-- USB-C side -->
-  <line x1="540" y1="110" x2="720" y2="110" stroke="#c00" stroke-width="4"/>
-  <line x1="540" y1="150" x2="720" y2="150" stroke="#333" stroke-width="4"/>
-  <line x1="540" y1="130" x2="720" y2="130" stroke="#08c" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="570" y1="110" x2="740" y2="110" stroke="#c00" stroke-width="4"/>
+  <line x1="570" y1="150" x2="740" y2="150" stroke="#333" stroke-width="4"/>
+  <line x1="570" y1="130" x2="740" y2="130" stroke="#08c" stroke-width="1.5" stroke-dasharray="4,3"/>
 
-  <rect x="720" y="70" width="240" height="140" fill="#efe" stroke="#363" stroke-width="2"/>
-  <text x="730" y="92" font-size="13" font-weight="bold">USB-C MASCHIO</text>
-  <text x="730" y="112" font-size="11">VBUS: A4 A9 B4 B9</text>
-  <text x="730" y="128" font-size="11">GND: A1 A12 B1 B12</text>
-  <text x="730" y="144" font-size="11">CC1(A5),CC2(B5) --56kΩ--> VBUS</text>
-  <text x="730" y="160" font-size="11">D+/D-, SBU: NC</text>
-  <text x="730" y="180" font-size="11" fill="#363">nessun chip PD (5V fissi)</text>
+  <rect x="740" y="70" width="250" height="150" fill="#efe" stroke="#363" stroke-width="2"/>
+  <text x="750" y="92" font-size="13" font-weight="bold">USB-C MALE plug</text>
+  <text x="750" y="112" font-size="11">VBUS: A4 A9 B4 B9</text>
+  <text x="750" y="128" font-size="11">GND: A1 A12 B1 B12</text>
+  <text x="750" y="144" font-size="11">CC1(A5),CC2(B5) --56kΩ--> VBUS</text>
+  <text x="750" y="160" font-size="11">D+/D-, SBU: NC</text>
+  <text x="750" y="180" font-size="11" fill="#363">no PD chip (fixed 5V)</text>
+  <polygon points="990,140 970,130 970,150" fill="#000"/>
+  <text x="750" y="245" font-size="12">► Orange Pi 5 Plus (USB-C power port)</text>
 
-  <!-- arrow to board -->
-  <line x1="960" y1="140" x2="960" y2="140" stroke="#000"/>
-  <polygon points="960,140 940,130 940,150" fill="#000"/>
-  <text x="730" y="235" font-size="12">► Orange Pi 5 Plus (porta USB-C power)</text>
-
-  <text x="20" y="300" font-size="11">Lunghezza cavo: 40 cm ± 2 cm — ΔV totale a 6A ≤ 0,15 V — V a valle ≥ 4,85 V @ 6A</text>
-  <text x="20" y="320" font-size="11">Collaudo: continuità, hi-pot 500VDC/1s, carico 5V/6A 10min, verifica intervento+autoreset PTC in corto</text>
-  <text x="20" y="340" font-size="11" fill="#c00">ATTENZIONE: il cavo trasporta SOLO 5V. I pin 12V del SATA power vanno lasciati vuoti.</text>
+  <text x="20" y="305" font-size="11">Cable length: 40 cm ± 2 cm — total ΔV at 6A ≤ 0.15 V — voltage at USB-C end ≥ 4.85 V @ 6A</text>
+  <text x="20" y="325" font-size="11">Testing: continuity, hipot 500VDC/1s, load 5V/6A 10min, PTC trip + auto-reset check on short</text>
+  <text x="20" y="345" font-size="11" fill="#c00">WARNING: this cable carries ONLY 5V. SATA 12V pins must be left empty.</text>
 </svg>
