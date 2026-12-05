@@ -1,8 +1,0 @@
-Pos,Qty,Descrizione,Specifica,MPN suggerito,Keyword ricerca LCSC
-1,1,Connettore SATA power 15 pin maschio,"5V su pin 7-8-9, GND su 4-5-6-10-12, 12V/3.3V non peuplati",Molex 15-91-0150 o equivalente,SATA power male 15 pin
-2,1,Connettore USB-C maschio (plug) 24 pin,"VBUS/GND pieni, CC con Rp esterno, no PD",USB Type-C male 24P,USB C male connector 24pin
-3,2,Resistenza 0402,"56 kΩ ±1%, 0.1 W",any,56k 1% 0402 resistor
-4,1,"Fusibile PTC resettabile, package 2920","Ihold 6.0 A, Itrip ~12 A, Vmax >= 16 V, SMD 2920","Littelfuse 2920L600/16MR oppure Bourns MF-SMHT600-2",PTC resettable fuse 6A 2920 16V
-5,1,Cavo,"2x20AWG VBUS + 2x20AWG GND + 1x28AWG CC, OD<=6mm, 40 cm, UL2464",UL2464 20AWG,wire 20AWG UL2464
-6,2,Overmold + strain relief PVC,"uno intermedio per PTC, uno per connettori",any,overmold strain relief
-7,1,Etichetta termoretraibile,"testo: 5V 6A MAX - Orange Pi 5 Plus",any,heat shrink label
