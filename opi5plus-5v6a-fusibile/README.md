@@ -71,7 +71,18 @@ ATX PSU ── SATA power M ──[cable 40 cm]──[PTC 6A in overmold]── 
 
 10 pcs (samples + spares).
 
-## 9. Safety notes
+## 9. Remote power/reset add-on (ESP32-C3)
+
+See `esp32c3-powerctl/` for a module that lets you **remotely cut power to the Orange Pi 5 Plus only** (PSU and disks stay on) and **remotely reset it**. Per the official manual (`docs/`), the 40-pin header has no reset pin; the only reset path is the onboard power on/off key (RK806 PMIC), so the module implements both: optocoupler on the power-key pads (soft reset) + P-MOSFET high-side switch on the 5V line (hard cut, watchdog-driven).
+
+## 10. Reference docs from the Orange Pi 5 Plus user manual
+
+- `docs/manual_p14_specs_buttons.png` — specs: buttons (1 MaskROM, 1 RECOVERY, 1 power on/off), Type-C 5V@4A power
+- `docs/manual_p15_board_top_bottom.png` — board top/bottom views
+- `docs/manual_p235_40pin_header_photo.png` — 40-pin header location, pin 1/40 marking
+- `docs/manual_p236_40pin_pinout_table.png` — full 40-pin pinout table (no RESET pin present)
+
+## 11. Safety notes
 
 - The cable carries ONLY 5V: SATA 12V pins are left empty.
 - The PTC is self-resetting: after a short, removing the short restores operation — no replacement.

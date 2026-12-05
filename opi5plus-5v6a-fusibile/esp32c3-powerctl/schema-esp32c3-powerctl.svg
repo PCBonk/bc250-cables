@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" font-family="monospace">
+  <rect width="1100" height="620" fill="#fff"/>
+  <text x="20" y="28" font-size="16" font-weight="bold">ESP32-C3 remote power/reset module for Orange Pi 5 Plus</text>
+  <text x="20" y="48" font-size="11">PSU 5V rail (always ON) feeds both the ESP32-C3 and, through a P-MOSFET high-side switch, the OPi5+ 5V line. GND common.</text>
+
+  <!-- PSU 5V always-on rail -->
+  <line x1="20" y1="90" x2="1080" y2="90" stroke="#c00" stroke-width="5"/>
+  <text x="20" y="82" font-size="12" font-weight="bold" fill="#c00">+5V from PSU (always ON, SATA 5V pins 7-8-9)</text>
+  <line x1="20" y1="560" x2="1080" y2="560" stroke="#333" stroke-width="5"/>
+  <text x="20" y="578" font-size="12" font-weight="bold">GND (common)</text>
+
+  <!-- ESP32-C3 -->
+  <rect x="60" y="120" width="220" height="200" fill="#e8f4ff" stroke="#36c" stroke-width="2"/>
+  <text x="70" y="142" font-size="13" font-weight="bold">ESP32-C3 (SuperMini)</text>
+  <text x="70" y="162" font-size="11">VIN &lt;- +5V (onboard LDO)</text>
+  <text x="70" y="180" font-size="11">GND &lt;- GND</text>
+  <text x="70" y="205" font-size="11">GPIO4 ---&gt; 1k ---&gt; Q2 gate (POWER SWITCH)</text>
+  <text x="70" y="225" font-size="11">GPIO5 ---&gt; 1k ---&gt; U2 LED (PWR BUTTON)</text>
+  <text x="70" y="245" font-size="11">GPIO6 &lt;--- OPi RUN/ACK (optional)</text>
+  <text x="70" y="270" font-size="10">Firmware: ESPHome, switch + button</text>
+  <text x="70" y="286" font-size="10">entities + watchdog (ping OPi)</text>
+  <line x1="150" y1="120" x2="150" y2="90" stroke="#c00" stroke-width="3"/>
+  <line x1="100" y1="320" x2="100" y2="560" stroke="#333" stroke-width="3"/>
+
+  <!-- Power switch: P-MOSFET high side -->
+  <text x="420" y="115" font-size="12" font-weight="bold">HIGH-SIDE 5V SWITCH (cuts ONLY the OPi, PSU stays on)</text>
+  <line x1="330" y1="90" x2="430" y2="90" stroke="#c00" stroke-width="4"/>
+  <text x="330" y="82" font-size="10" fill="#c00">from PSU</text>
+  <!-- P-MOSFET -->
+  <rect x="430" y="60" width="90" height="60" fill="#fff3cd" stroke="#a80" stroke-width="2"/>
+  <text x="438" y="82" font-size="11" font-weight="bold">Q1 P-MOS</text>
+  <text x="438" y="98" font-size="10">AO4435/AOD4184</text>
+  <text x="438" y="112" font-size="10">Vds -30V, Rds ~10mΩ</text>
+  <line x1="520" y1="90" x2="640" y2="90" stroke="#c00" stroke-width="4"/>
+  <text x="530" y="82" font-size="10" fill="#c00">to OPi5+ 5V (custom cable VBUS)</text>
+  <polygon points="640,90 660,90 660,110" fill="none" stroke="#c00" stroke-width="2"/>
+  <text x="665" y="105" font-size="11">► 5V to Orange Pi 5 Plus</text>
+  <!-- gate pull-up -->
+  <line x1="475" y1="120" x2="475" y2="150" stroke="#333" stroke-width="2"/>
+  <rect x="465" y="150" width="20" height="35" fill="none" stroke="#333" stroke-width="2"/>
+  <text x="440" y="200" font-size="10">R1 100k pull-up (default OFF... see note)</text>
+  <line x1="475" y1="185" x2="475" y2="230" stroke="#333" stroke-width="2"/>
+  <line x1="475" y1="90" x2="475" y2="120" stroke="#333" stroke-width="2"/>
+  <!-- N-MOSFET driver -->
+  <line x1="475" y1="230" x2="560" y2="230" stroke="#333" stroke-width="2"/>
+  <rect x="560" y="200" width="80" height="60" fill="#fde" stroke="#c66" stroke-width="2"/>
+  <text x="566" y="222" font-size="11" font-weight="bold">Q2 N-MOS</text>
+  <text x="566" y="238" font-size="10">2N7002</text>
+  <line x1="600" y1="230" x2="600" y2="260" stroke="#333" stroke-width="2"/>
+  <line x1="600" y1="260" x2="600" y2="560" stroke="#333" stroke-width="3"/>
+  <line x1="560" y1="245" x2="330" y2="245" stroke="#333" stroke-width="2"/>
+  <line x1="330" y1="245" x2="330" y2="205" stroke="#333" stroke-width="2"/>
+  <rect x="300" y="200" width="20" height="30" fill="none" stroke="#333" stroke-width="2"/>
+  <text x="240" y="195" font-size="10">R2 1k from ESP32 GPIO4</text>
+
+  <!-- Power button emulator -->
+  <text x="760" y="150" font-size="12" font-weight="bold">POWER-BUTTON EMULATOR (soft reset / graceful shutdown)</text>
+  <text x="760" y="168" font-size="10">OPi5+ has NO reset pin on the 40-pin header — the only reset path is the</text>
+  <text x="760" y="182" font-size="10">onboard power on/off key (RK806 PMIC PWRKEY). Short press = soft, long = force.</text>
+  <rect x="760" y="200" width="90" height="70" fill="#efe" stroke="#363" stroke-width="2"/>
+  <text x="766" y="222" font-size="11" font-weight="bold">U2 PC817</text>
+  <text x="766" y="238" font-size="10">optocoupler</text>
+  <text x="766" y="254" font-size="10">C-E across OPi</text>
+  <text x="766" y="268" font-size="10">power key pads</text>
+  <line x1="850" y1="270" x2="850" y2="330" stroke="#333" stroke-width="2"/>
+  <text x="860" y="320" font-size="11">► to OPi5+ PWRKEY pads (2-pin)</text>
+  <line x1="760" y1="235" x2="700" y2="235" stroke="#333" stroke-width="2"/>
+  <line x1="700" y1="235" x2="700" y2="300" stroke="#333" stroke-width="2"/>
+  <rect x="690" y="300" width="20" height="30" fill="none" stroke="#333" stroke-width="2"/>
+  <text x="640" y="345" font-size="10">R3 1k from ESP32 GPIO5</text>
+  <line x1="700" y1="330" x2="700" y2="380" stroke="#333" stroke-width="2"/>
+  <line x1="700" y1="380" x2="660" y2="380" stroke="#333" stroke-width="2"/>
+  <line x1="660" y1="380" x2="660" y2="560" stroke="#333" stroke-width="3"/>
+
+  <!-- Notes -->
+  <text x="20" y="420" font-size="11" font-weight="bold">Logic:</text>
+  <text x="20" y="438" font-size="11">- GPIO4 HIGH = Q2 on = Q1 gate low = 5V ENABLED to OPi. GPIO4 LOW = OPi power cut (PSU and disks unaffected).</text>
+  <text x="20" y="456" font-size="11">- Default at ESP32 boot: GPIO4 has pull-down → OPi stays OFF until firmware sets it (safe default); set boot-default HIGH in ESPHome if desired.</text>
+  <text x="20" y="474" font-size="11">- GPIO5 pulse 0.5 s = short press power key (graceful shutdown / boot). Pulse &gt; 5 s = PMIC force-off.</text>
+  <text x="20" y="492" font-size="11">- Recommended sequence on watchdog trip: GPIO5 short pulse (graceful) → wait → if still no ping: GPIO4 LOW 5 s → GPIO4 HIGH (hard power cycle).</text>
+  <text x="20" y="510" font-size="11">- ESP32-C3 itself is powered from the always-on PSU 5V, so it can always re-enable the OPi.</text>
+  <text x="20" y="528" font-size="11">- P-MOSFET at 6A with Rds 10mΩ dissipates ~0.36W — no heatsink needed. Add 100nF across Q1 and 10µF on the OPi side.</text>
+  <text x="20" y="546" font-size="11" fill="#c00">- Never switch the PSU itself: cutting only the OPi 5V leaves the SATA disks powered (no 12V interruption).</text>
+</svg>
