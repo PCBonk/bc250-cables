@@ -14,6 +14,32 @@ Come ordinare su https://lcsccable.com/customize:
 4. Prima di confermare la spedizione, controlla le foto che ti mandano: guaina ROSSA sul ramo J2000,
    BLU sul ramo J2001, e cavità confrontate con le mappe del disegno (T4 di J2001 vuota).
 
+## Stato dell'ordine LCSC
+- 09/12/2026: LCSC ha inviato il disegno **XL2611190314 rev A** (2 pezzi). Il PDF è conservato in locale e non è
+  pubblicato qui, perché il cartiglio lo indica come proprietà di LCSC.
+- Verifica della rev A: pinout e lunghezze sono corretti. LCSC numera l'alloggiamento 44133 con i pin 4/8 dal lato
+  della freccia a V e i pin 1/5 dal lato della scritta "molex". Con la V a sinistra (scheda col PCB in basso) risulta:
+  - J2000 (P2): 12V sui pin 5-7, GND sui pin 1-3, pin 4 e 8 vuoti (LED);
+  - J2001 (P3): 12V sui pin 6-8, GND sui pin 2-4, pin 1 e 5 vuoti (PGD e B4).
+
+  Questo coincide con il pinout della scheda **solo se** sugli header J2000/J2001 la V/triangolino sta a sinistra.
+  Va verificato sulla scheda prima del primo avvio.
+- 11/12/2026: chieste a LCSC queste modifiche:
+  - guaina ROSSA sul ramo J2000 e BLU sul ramo J2001 (nella rev A erano bianche);
+  - BOM corretta: 8 fili da 50 mm + 12 da 100 mm (nella rev A c'era scritto L2 = 150 mm);
+  - conferma che P1 è una spina con pin maschi e chiavetta EPS12V;
+  - giunzioni a stagno accettate (crimpate o a ultrasuoni se non costano di più), con 12V e GND isolate separatamente;
+  - foto della faccia di innesto di P2 e P3 prima della spedizione.
+
+  In attesa della rev B.
+
+## Alimentatore
+Thermaltake Toughpower SFX Gold, lo stesso PSU dell'Orange Pi 5 Plus (repo PCBonk/opi5plus-power). È modulare:
+lo splitter si infila **in fondo** al cavo CPU, dove il connettore è femmina, e mai nella presa del PSU, che ha una
+piedinatura non standard. Da controllare sull'etichetta:
+- la potenza: nei documenti compaiono sia 550 W sia il codice TR-TGFX850;
+- che l'alimentatore sia single rail (una sola riga +12V).
+
 ## Schema
 Un solo cavo a Y (splitter), niente più adattatore PCIe:
 
