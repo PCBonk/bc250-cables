@@ -31,7 +31,19 @@ Come ordinare su https://lcsccable.com/customize:
   - giunzioni a stagno accettate (crimpate o a ultrasuoni se non costano di più), con 12V e GND isolate separatamente;
   - foto della faccia di innesto di P2 e P3 prima della spedizione.
 
-  In attesa della rev B.
+- 14/12/2026: ricevuto il disegno aggiornato (file `XL2611190314-1`, ancora marcato "REV A" del 09/12, conservato in
+  locale). Contiene tutte le modifiche richieste ed è **approvato**:
+  - guaina ROSSA "J2000" e BLU "J2001";
+  - quote 50±5 e 100±5 mm; nella BOM i fili sono tagliati a 63 e 113 mm (margine per spelatura e crimpatura);
+  - P1 = Molex 39012081 (plug serie 5559, si accoppia con le femmine 5557 come il 39-01-2080 dei cavi EPS) con
+    terminali maschi 39000040 (serie 5558, 24–18 AWG): spina maschio, entra nel cavo CPU;
+  - P2/P3 = Molex 44133-0800 (BMI) con terminali 43030-0038 (18 AWG, isolante fino a 1,85 mm);
+  - giunzioni a stagno separate per 12V e GND, ognuna nella sua guaina, più guaina esterna;
+  - piedinatura invariata rispetto alla rev A (vedi sopra).
+
+  Da chiedere insieme all'approvazione: marcare il disegno come rev B (o confermare che va in produzione questa
+  versione) e mandare le foto della faccia di innesto di P2 e P3 prima della spedizione.
+  All'arrivo: prova a secco di P1 nel cavo CPU del PSU (chiavetta EPS).
 
 ## Alimentatore
 Thermaltake Toughpower SFX Gold, lo stesso PSU dell'Orange Pi 5 Plus (repo PCBonk/opi5plus-power). È modulare:
